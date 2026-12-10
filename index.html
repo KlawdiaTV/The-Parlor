@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0c14">
-  <meta name="description" content="Welcome to The Parlor, the home of KlawdiaTV. Live streams, gaming reviews, creative content and collaborations.">
+  <meta name="description" content="Welcome to The Parlor, the home of KlawdiaTV. Live streams, gaming reviews, community rules, creative content and collaborations.">
 
   <title>The Parlor | KlawdiaTV</title>
 
@@ -15,6 +15,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 
   <style>
+
+    /* =========================
+       GENERAL DESIGN
+    ========================= */
+
     :root {
       --bg: #0c0c14;
       --surface: #151625;
@@ -44,12 +49,16 @@
     }
 
     /* =========================
-       MAIN TYPOGRAPHY
+       TYPOGRAPHY
     ========================= */
 
     h1, h2, h3, .brand {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 700;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
     }
 
     .heading-purple {
@@ -106,6 +115,7 @@
       font-weight: 800;
       text-decoration: none;
       letter-spacing: .03em;
+      white-space: nowrap;
     }
 
     .brand span {
@@ -159,10 +169,6 @@
       letter-spacing: .18em;
     }
 
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
-
     h1 {
       font-size: clamp(3rem, 8vw, 5.5rem);
       line-height: 1.07;
@@ -202,7 +208,10 @@
       text-decoration: none;
       font-weight: 750;
       border: 1px solid transparent;
-      transition: transform .2s, background .2s;
+      transition:
+        transform .2s,
+        background .2s,
+        border-color .2s;
     }
 
     .button:hover {
@@ -221,6 +230,10 @@
     .button-outline {
       border-color: rgba(248,244,239,.35);
       background: rgba(255,255,255,.04);
+    }
+
+    .button-outline:hover {
+      border-color: #c48cff;
     }
 
     /* =========================
@@ -256,7 +269,7 @@
     }
 
     /* =========================
-       ABOUT ME
+       SECTION 1 - ABOUT ME
     ========================= */
 
     .about {
@@ -288,7 +301,7 @@
     }
 
     /* =========================
-       GAME LIBRARY
+       SECTION 2 - GAME LIBRARY
     ========================= */
 
     .grid {
@@ -335,7 +348,185 @@
     }
 
     /* =========================
-       COLLABORATIONS
+       SECTION 3 - HOUSE RULES
+       NEW SECTION
+    ========================= */
+
+    .rules-section {
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(127,9,194,.18),
+          transparent 55%
+        ),
+        var(--bg);
+    }
+
+    .rules-intro {
+      max-width: 850px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .rules-intro h2 {
+      font-size: clamp(2rem, 4.8vw, 3.2rem);
+      line-height: 1.2;
+      margin: 15px 0 18px;
+    }
+
+    .rules-intro h2 span {
+      color: #c48cff;
+    }
+
+    .rules-motto {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 600;
+      font-style: italic;
+      color: #d8c5e8;
+      line-height: 1.35;
+      margin-bottom: 23px;
+    }
+
+    .rules-description {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #d8d4df;
+      font-size: 1.04rem;
+      line-height: 1.8;
+    }
+
+    /* RULE CARDS */
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .rule-card {
+      background: linear-gradient(
+        145deg,
+        #1a2340,
+        #171625
+      );
+      border: 1px solid rgba(196,140,255,.20);
+      border-radius: 18px;
+      padding: 27px;
+      transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .rule-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(196,140,255,.60);
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+
+    .rule-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 42px;
+      padding: 8px;
+      background: #30203e;
+      border: 1px solid rgba(196,140,255,.25);
+      border-radius: 11px;
+      color: #c48cff;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .95rem;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    .rule-card h3 {
+      font-size: 1.2rem;
+      line-height: 1.35;
+      margin-bottom: 13px;
+      color: #f8f4ef;
+    }
+
+    .rule-card p {
+      color: var(--muted);
+      font-size: .97rem;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    /* LAST RULE CENTERED */
+
+    .rule-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      max-width: 560px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    /* MANAGEMENT POLICY */
+
+    .management-box {
+      max-width: 950px;
+      margin: 42px auto 0;
+      padding: 38px;
+      background: #171524;
+      border: 1px solid #503368;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .management-label {
+      color: #c48cff;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .management-box h3 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin-bottom: 20px;
+    }
+
+    .management-box p {
+      max-width: 800px;
+      margin: 0 auto 18px;
+      color: #d8d4df;
+      line-height: 1.85;
+    }
+
+    .management-box strong {
+      color: #f8f4ef;
+    }
+
+    .management-divider {
+      width: 100%;
+      height: 1px;
+      background: #42334f;
+      margin: 28px 0;
+    }
+
+    .management-final {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #c48cff !important;
+      line-height: 1.4;
+      margin-bottom: 28px !important;
+    }
+
+    .management-box .button {
+      margin-top: 8px;
+    }
+
+    /* =========================
+       SECTION 4 - COLLABORATIONS
     ========================= */
 
     .collab-section {
@@ -495,7 +686,7 @@
     }
 
     /* =========================
-       SOCIAL MEDIA
+       SECTION 5 - SOCIAL MEDIA
     ========================= */
 
     .social-grid {
@@ -547,10 +738,23 @@
     }
 
     /* =========================
-       MOBILE
+       TABLET AND MOBILE
     ========================= */
 
+    @media (max-width: 900px) {
+
+      .nav-links {
+        gap: 10px 14px;
+      }
+
+      .nav-links a {
+        font-size: .85rem;
+      }
+
+    }
+
     @media (max-width: 760px) {
+
       .nav {
         padding-block: 14px;
         flex-direction: column;
@@ -571,78 +775,120 @@
       }
 
       .grid,
-      .collab-grid {
+      .collab-grid,
+      .rules-grid {
         grid-template-columns: 1fr;
+      }
+
+      .rule-card:last-child:nth-child(odd) {
+        grid-column: auto;
+        max-width: none;
       }
 
       .social-grid {
         grid-template-columns: repeat(2, minmax(0,1fr));
       }
 
+      .management-box {
+        padding: 30px 22px;
+      }
+
       .collab-contact {
         padding: 30px 20px;
       }
+
     }
 
     @media (max-width: 480px) {
+
       .container {
         width: min(100% - 28px, 1120px);
       }
 
       .card,
-      .collab-card {
+      .collab-card,
+      .rule-card {
         padding: 24px;
       }
 
       .social-grid {
         grid-template-columns: 1fr;
       }
+
+      .management-box {
+        padding: 25px 18px;
+      }
+
+      .rules-intro h2 {
+        font-size: 2rem;
+      }
+
+      .rules-motto {
+        font-size: 1.45rem;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
 
       .button,
       .social,
-      .collab-card {
+      .collab-card,
+      .rule-card {
         transition: none;
       }
+
     }
+
   </style>
 </head>
 
 <body>
 
   <!-- =========================
-       HEADER
+       HEADER / NAVIGATION
   ========================= -->
 
   <header class="site-header">
-    <nav class="container nav" aria-label="Main navigation">
+
+    <nav class="container nav"
+         aria-label="Main navigation">
 
       <a class="brand" href="#home">
         THE <span>PARLOR</span>
       </a>
 
       <div class="nav-links">
+
         <a href="#about">About Me</a>
+
         <a href="#games">Game Library</a>
+
+        <!-- NEW NAVIGATION LINK -->
+        <a href="#rules">House Rules</a>
+
         <a href="#collaborations">Collaborations</a>
+
         <a href="#socials">Socials</a>
+
       </div>
 
     </nav>
+
   </header>
 
   <main>
 
     <!-- =========================
-         WELCOME
+         WELCOME / HERO
     ========================= -->
 
     <section class="hero" id="home">
+
       <div class="container">
 
         <div class="eyebrow">
@@ -675,11 +921,10 @@
           </a>
 
           <!-- JOIN THE COMMUNITY -->
+          <!-- SCROLLS TO HOUSE RULES -->
 
           <a class="button button-outline"
-             href="https://discord.gg/GVma5WS5bu"
-             target="_blank"
-             rel="noopener noreferrer">
+             href="#rules">
             Join the Community
           </a>
 
@@ -693,6 +938,7 @@
         </div>
 
       </div>
+
     </section>
 
     <!-- =========================
@@ -700,9 +946,11 @@
     ========================= -->
 
     <section class="content" id="about">
+
       <div class="container">
 
         <div class="section-heading">
+
           <div class="eyebrow">
             01 / The person behind the streams
           </div>
@@ -710,6 +958,7 @@
           <h2>
             About <span class="heading-purple">Me</span>
           </h2>
+
         </div>
 
         <div class="about">
@@ -768,24 +1017,32 @@
             along for the adventure!
           </p>
 
-          <!-- =========================
-               UPDATED ABOUT ME TAGS
-               2027 CONTENT DIRECTION
-          ========================= -->
+          <!-- ABOUT ME TAGS -->
 
           <div class="chips">
+
             <span class="chip">Backlog Adventures</span>
+
             <span class="chip">Achievement Hunting</span>
+
             <span class="chip">100% Completion</span>
+
             <span class="chip">Soulslike Adventures</span>
+
             <span class="chip">Story-Driven Games</span>
+
             <span class="chip">Game Discovery</span>
+
             <span class="chip">Casual Gaming</span>
+
             <span class="chip">Coffee &amp; Conversations</span>
+
           </div>
 
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
@@ -793,16 +1050,20 @@
     ========================= -->
 
     <section class="content alt" id="games">
+
       <div class="container">
 
         <div class="section-heading">
+
           <div class="eyebrow">
             02 / My gaming archive
           </div>
 
           <h2>
             Explore My
-            <span class="heading-purple">Game Library</span>
+            <span class="heading-purple">
+              Game Library
+            </span>
           </h2>
 
           <p>
@@ -810,6 +1071,7 @@
             what I thought about it, and where
             to watch the gameplay.
           </p>
+
         </div>
 
         <div class="grid">
@@ -818,7 +1080,9 @@
 
           <article class="card">
 
-            <div class="icon" aria-hidden="true">🎮</div>
+            <div class="icon" aria-hidden="true">
+              🎮
+            </div>
 
             <h3>Full Games</h3>
 
@@ -845,7 +1109,9 @@
 
           <article class="card">
 
-            <div class="icon" aria-hidden="true">🕹️</div>
+            <div class="icon" aria-hidden="true">
+              🕹️
+            </div>
 
             <h3>Demo Games</h3>
 
@@ -868,20 +1134,285 @@
           </article>
 
         </div>
+
       </div>
+
     </section>
 
     <!-- =========================
-         SECTION 3 - COLLABORATIONS
+         SECTION 3 - HOUSE RULES
+         TWITCH AND DISCORD
     ========================= -->
 
-    <section class="content collab-section" id="collaborations">
+    <section class="content rules-section" id="rules">
+
+      <div class="container">
+
+        <!-- RULES HEADING -->
+
+        <div class="rules-intro">
+
+          <div class="eyebrow">
+            03 / The Parlor · Twitch &amp; Discord
+          </div>
+
+          <h2>
+            The Parlor
+            <span>House Rules</span>
+          </h2>
+
+          <p class="rules-motto">
+            One community. Two platforms.
+            Same rules. Zero tolerance for bullshit.
+          </p>
+
+          <p class="rules-description">
+            Welcome to The Parlor! Whether you're chatting
+            during a livestream or hanging out on Discord,
+            the same standards apply. Have fun, enjoy the
+            chaos, and respect the people around you.
+            Don't become the reason we need another rule.
+          </p>
+
+        </div>
+
+        <!-- =========================
+             THE NINE HOUSE RULES
+        ========================= -->
+
+        <div class="rules-grid">
+
+          <!-- RULE 01 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">01</div>
+
+            <h3>Respect Is Mandatory.</h3>
+
+            <p>
+              No discrimination, hate speech, harassment,
+              bullying, threats, or personal attacks.
+              Different opinions are welcome;
+              abusive behavior isn't.
+            </p>
+
+          </article>
+
+          <!-- RULE 02 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">02</div>
+
+            <h3>Keep Your Drama Outside.</h3>
+
+            <p>
+              No public feuds, personal vendettas,
+              targeted provocations, or bringing conflicts
+              from other communities into The Parlor.
+              This isn't your personal battlefield.
+            </p>
+
+          </article>
+
+          <!-- RULE 03 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">03</div>
+
+            <h3>Don't Be a Creep.</h3>
+
+            <p>
+              No sexual harassment, unwanted advances,
+              persistent flirting, invasive questions,
+              or unsolicited DMs after someone has made
+              it clear they're not interested.
+            </p>
+
+          </article>
+
+          <!-- RULE 04 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">04</div>
+
+            <h3>
+              No Spam, Advertising,
+              or Self-Promotion.
+            </h3>
+
+            <p>
+              No flooding chat or channels,
+              unsolicited promotion, referral links,
+              suspicious links, or recruiting members
+              to other communities without permission.
+            </p>
+
+          </article>
+
+          <!-- RULE 05 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">05</div>
+
+            <h3>Respect People's Privacy.</h3>
+
+            <p>
+              No doxxing, sharing private information,
+              leaking private conversations,
+              or posting private messages and screenshots
+              without permission.
+            </p>
+
+          </article>
+
+          <!-- RULE 06 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">06</div>
+
+            <h3>No Deliberate Disruption.</h3>
+
+            <p>
+              No trolling designed to provoke reactions,
+              baiting arguments, attention-seeking
+              disruptions, or repeatedly testing boundaries.
+              "It was just a joke" isn't a free pass.
+            </p>
+
+          </article>
+
+          <!-- RULE 07 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">07</div>
+
+            <h3>Respect The Management.</h3>
+
+            <p>
+              Moderators and the streamer have the final
+              say on moderation decisions. Follow staff
+              instructions. No public arguments about
+              punishments, harassment of moderators,
+              or attempts to bypass restrictions.
+            </p>
+
+          </article>
+
+          <!-- RULE 08 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">08</div>
+
+            <h3>No Ban Evasion.</h3>
+
+            <p>
+              Alternate accounts, rejoining after removal,
+              or using another platform to circumvent
+              a restriction will not be tolerated.
+            </p>
+
+          </article>
+
+          <!-- RULE 09 -->
+
+          <article class="rule-card">
+
+            <div class="rule-number">09</div>
+
+            <h3>Keep Explicit Content Out.</h3>
+
+            <p>
+              No pornography, graphic gore,
+              or other prohibited content.
+              Follow Twitch and Discord platform policies.
+            </p>
+
+          </article>
+
+        </div>
+
+        <!-- =========================
+             THE MANAGEMENT'S FINAL WORD
+        ========================= -->
+
+        <div class="management-box">
+
+          <div class="management-label">
+            The Management Has Spoken
+          </div>
+
+          <h3>
+            The Management's Final Word
+          </h3>
+
+          <p>
+            Breaking the rules may result in a warning,
+            timeout, kick, or permanent ban,
+            depending on the severity of the behavior.
+            Serious violations can result in an immediate
+            permanent ban without warning.
+          </p>
+
+          <p>
+            <strong>
+              Moderation decisions may apply across
+              both Twitch and Discord.
+            </strong>
+            Being removed from one platform does not
+            guarantee continued access to the other.
+          </p>
+
+          <p>
+            The Management reserves the right to remove
+            members whose behavior is harmful or persistently
+            disruptive, even if a particular situation isn't
+            explicitly covered above.
+          </p>
+
+          <div class="management-divider"></div>
+
+          <p class="management-final">
+            The Parlor is a place to relax,
+            not a place to test how much
+            nonsense we'll tolerate.
+          </p>
+
+          <!-- DISCORD INVITATION -->
+
+          <a class="button button-primary"
+             href="https://discord.gg/GVma5WS5bu"
+             target="_blank"
+             rel="noopener noreferrer">
+            Join Our Discord ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         SECTION 4 - COLLABORATIONS
+    ========================= -->
+
+    <section class="content alt collab-section"
+             id="collaborations">
+
       <div class="container">
 
         <div class="collab-intro">
 
           <div class="eyebrow">
-            03 / Let's create something together
+            04 / Let's create something together
           </div>
 
           <h2>
@@ -925,11 +1456,16 @@
 
         <div class="collab-grid">
 
-          <!-- GAME DISCOVERY -->
+          <!-- =====================
+               GAME DISCOVERY
+          ====================== -->
 
           <article class="collab-card">
 
-            <div class="collab-icon" aria-hidden="true">🎮</div>
+            <div class="collab-icon"
+                 aria-hidden="true">
+              🎮
+            </div>
 
             <h3>Game Discovery</h3>
 
@@ -951,11 +1487,16 @@
 
           </article>
 
-          <!-- LIVE EXPERIENCES -->
+          <!-- =====================
+               LIVE EXPERIENCES
+          ====================== -->
 
           <article class="collab-card">
 
-            <div class="collab-icon" aria-hidden="true">📦</div>
+            <div class="collab-icon"
+                 aria-hidden="true">
+              📦
+            </div>
 
             <h3>Live Experiences</h3>
 
@@ -973,11 +1514,16 @@
 
           </article>
 
-          <!-- CREATIVE CONTENT -->
+          <!-- =====================
+               CREATIVE CONTENT
+          ====================== -->
 
           <article class="collab-card">
 
-            <div class="collab-icon" aria-hidden="true">🎬</div>
+            <div class="collab-icon"
+                 aria-hidden="true">
+              🎬
+            </div>
 
             <h3>Creative Content</h3>
 
@@ -993,11 +1539,16 @@
 
           </article>
 
-          <!-- BEYOND CONTENT -->
+          <!-- =====================
+               BEYOND CONTENT
+          ====================== -->
 
           <article class="collab-card">
 
-            <div class="collab-icon" aria-hidden="true">💜</div>
+            <div class="collab-icon"
+                 aria-hidden="true">
+              💜
+            </div>
 
             <h3>Beyond Content</h3>
 
@@ -1015,7 +1566,9 @@
 
         </div>
 
-        <!-- CONTACT BOX -->
+        <!-- =====================
+             CONTACT BOX
+        ====================== -->
 
         <div class="collab-contact">
 
@@ -1041,24 +1594,28 @@
         </div>
 
       </div>
+
     </section>
 
     <!-- =========================
-         SECTION 4 - SOCIAL MEDIA
+         SECTION 5 - SOCIAL MEDIA
     ========================= -->
 
     <section class="content alt" id="socials">
+
       <div class="container">
 
         <div class="section-heading">
 
           <div class="eyebrow">
-            04 / Find me online
+            05 / Find me online
           </div>
 
           <h2>
             Let's Stay
-            <span class="heading-purple">Connected</span>
+            <span class="heading-purple">
+              Connected
+            </span>
           </h2>
 
           <p>
@@ -1076,11 +1633,14 @@
              href="https://www.twitch.tv/klawdiatv"
              target="_blank"
              rel="noopener noreferrer">
+
             <span>
               Twitch
               <small>Live streams &amp; chat</small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
           <!-- DISCORD -->
@@ -1089,11 +1649,14 @@
              href="https://discord.gg/GVma5WS5bu"
              target="_blank"
              rel="noopener noreferrer">
+
             <span>
               Discord
               <small>Join The Parlor community</small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
           <!-- YOUTUBE GAMING -->
@@ -1102,11 +1665,14 @@
              href="https://www.youtube.com/@KlawdiaTV"
              target="_blank"
              rel="noopener noreferrer">
+
             <span>
               YouTube — Gaming
               <small>Gameplays &amp; highlights</small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
           <!-- YOUTUBE STUDIO -->
@@ -1115,11 +1681,14 @@
              href="https://www.youtube.com/@KlawdiaStudio"
              target="_blank"
              rel="noopener noreferrer">
+
             <span>
               YouTube — Studio
               <small>Cozy content</small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
           <!-- TIKTOK -->
@@ -1128,11 +1697,14 @@
              href="https://www.tiktok.com/@klawdia.tv"
              target="_blank"
              rel="noopener noreferrer">
+
             <span>
               TikTok
               <small>Short videos &amp; moments</small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
           <!-- INSTAGRAM -->
@@ -1141,17 +1713,21 @@
              href="https://www.instagram.com/klawdiatv/"
              target="_blank"
              rel="noopener noreferrer">
+
             <span>
               Instagram
               <small>Updates &amp; behind the scenes</small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
           <!-- BUSINESS EMAIL -->
 
           <a class="social"
              href="mailto:contact.klawdiatv@gmail.com">
+
             <span>
               Email
               <small>
@@ -1159,12 +1735,15 @@
                 contact.klawdiatv@gmail.com
               </small>
             </span>
+
             <span class="arrow">↗</span>
+
           </a>
 
         </div>
 
       </div>
+
     </section>
 
   </main>
@@ -1174,16 +1753,26 @@
   ========================= -->
 
   <footer>
+
     <div class="container">
+
       © <span id="year">2026</span> KlawdiaTV ·
       The Parlor ·
       Made for games, conversations, and good coffee.
+
     </div>
+
   </footer>
 
+  <!-- =========================
+       AUTOMATIC YEAR
+  ========================= -->
+
   <script>
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
+
   </script>
 
 </body>
